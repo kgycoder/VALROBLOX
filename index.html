@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D FPS - Valorant Style</title>
+    <link rel="stylesheet" href="/style.css">
+    <!-- Google Fonts for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Import Maps for modules -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+        }
+      }
+    </script>
+    
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+    </div>
+    
+    <!-- UI Overlay container -->
+    <div id="ui-container">
+      <!-- Crosshair -->
+      <div id="crosshair">
+        <div class="line top"></div>
+        <div class="line bottom"></div>
+        <div class="line left"></div>
+        <div class="line right"></div>
+      </div>
+
+      <!-- Start/Click blocker -->
+      <div id="blocker">
+        <div id="instructions">
+          <span style="font-size:36px">Click to play</span><br />
+          <br />
+          Move: W, A, S, D<br/>
+          Jump: SPACE<br/>
+          Shoot: Left Click<br/>
+          Aim: Right Click<br/>
+          Reload: R<br/>
+          Weapons: 1, 2, 3
+        </div>
+      </div>
+      
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div id="health-bar">
+          <div class="label">HP</div>
+          <div class="value">100</div>
+        </div>
+        <div id="ammo-bar">
+          <div class="value">30 / 90</div>
+        </div>
+        <div id="round-timer">
+          <div class="status">Buy Phase</div>
+          <div class="time">10</div>
+        </div>
+        <div id="score-bar">
+          <span class="ally">0</span> - <span class="enemy">0</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
